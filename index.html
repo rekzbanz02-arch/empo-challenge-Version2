@@ -1,0 +1,1171 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Version 2, PNP Operational Scenarios Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .scenario-list {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .scenario-item {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .scenario-item:last-child {
+            border-bottom: none;
+        }
+        
+        .scenario-header {
+            padding: 15px 20px;
+            background: #1a2a6c;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .scenario-header:hover {
+            background: #0d1a4d;
+        }
+        
+        .scenario-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .scenario-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .scenario-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+            background: #f9f9f9;
+        }
+        
+        .scenario-content.active {
+            padding: 20px;
+            max-height: 5000px;
+        }
+        
+        .scenario-content h3 {
+            color: #1a2a6c;
+            margin: 15px 0 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        
+        .scenario-content h3:first-child {
+            margin-top: 0;
+        }
+        
+        .scenario-content p {
+            margin-bottom: 10px;
+        }
+        
+        .scenario-content ul, .scenario-content ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .scenario-content li {
+            margin-bottom: 5px;
+        }
+        
+        .radio-comm {
+            background: #e8f4f8;
+            border-left: 4px solid #1a2a6c;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .pop-reminders {
+            background: #fff8e1;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .pop-reminders h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .scenario-header {
+                padding: 12px 15px;
+            }
+            
+            .scenario-title {
+                font-size: 1.1rem;
+            }
+            
+            .scenario-content.active {
+                padding: 15px;
+            }
+        }
+       
+       /* Passcode Modal Styles */
+.passcode-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.passcode-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.passcode-content h2 {
+    color: #1a2a6c;
+    margin-bottom: 15px;
+}
+
+.passcode-input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.passcode-input:focus {
+    border-color: #1a2a6c;
+    outline: none;
+}
+
+.passcode-btn {
+    background: #1a2a6c;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.passcode-btn:hover {
+    background: #0d1a4d;
+}
+
+.passcode-error {
+    color: #b21f1f;
+    margin: 10px 0;
+    display: none;
+}
+
+.status-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+}
+
+.status-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.status-content h2 {
+    color: #b21f1f;
+    margin-bottom: 15px;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Passcode Modal -->
+<div id="passcodeModal" class="passcode-modal">
+    <div class="passcode-content">
+        <h2>Session Verification Required</h2>
+        <p>Please enter the passcode to continue accessing this content: '123’</p>
+        <input type="password" id="passcodeInput" class="passcode-input" placeholder="Enter passcode" maxlength="6">
+        <div id="passcodeError" class="passcode-error">Incorrect passcode. Please try again.</div>
+        <button id="submitPasscode" class="passcode-btn">Submit</button>
+    </div>
+</div>
+
+<!-- Status Modal -->
+<div id="statusModal" class="status-modal">
+    <div class="status-content">
+        <h2>Access Denied</h2>
+        <p>Session terminated due to security verification failure.</p>
+        <p>The page will now close.</p>
+    </div>
+</div>
+
+    <div class="container">
+        <header>
+            <h1>VERSION 2<br>PNP Operational Scenarios Guide</h1>
+            <p class="subtitle">Radio communications templates for various operational scenarios in accordance with the Police Operational Procedures</p>
+        </header>
+        
+        <div class="scenario-list" id="scenarioList">
+            <!-- Scenarios will be inserted here by JavaScript -->
+        </div>
+        
+        <footer>
+            <p>Police Operational Procedures - For Training Purposes</p>
+        </footer>
+    </div>
+
+    <script>
+        // Scenario data
+        const scenarios = [
+            {
+                id: 1,
+                title: "Armed Confrontation",
+                content: `
+                    <h3>Radio Communication</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Alpha 1, TOC calling. Standby to copy. We received a 10-34 (armed confrontation) report at Bray. San Miguel, near public market. Proceed to area, establish security, and provide situation update. Acknowledge. Over."</p>
+                        <p><strong>Alpha 1:</strong> "TOC, Alpha 1. 10-4. Responding to Bray. San Miguel now. ETA 3 minutes. Over."</p>
+                    </div>
+                    
+                    <h3>Upon Arrival</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Alpha 1, TOC. Update sitrep on armed confrontation. Go ahead. Over."</p>
+                        <p><strong>Alpha 1:</strong> "TOC, Alpha 1. Confirmed armed confrontation between our personnel and two suspects. Situation now under control. One suspect wounded, one personnel injured. Area secured. Request immediate medical assistance. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Alpha 1. Ambulance and medical team dispatched. Secure the scene, preserve evidence, and maintain perimeter. Do not move bodies unless cleared by SOCO. Over."</p>
+                    </div>
+                    
+                    <h3>Scene Management</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha 1:</strong> "Affirmative TOC. Scene secured, firearms recovered, and perimeter cordon established. Request coordination with SOCO for crime scene processing and EOD/K9 for ordnance sweep. Over."</p>
+                        <p><strong>TOC:</strong> "Alpha 1, copy. SOCO, CIDG, and EOD/K9 teams alerted and en route. Ensure recovered firearms are safe, unloaded, and documented. All personnel maintain positions pending investigation. Over."</p>
+                        <p><strong>Alpha 1:</strong> "Roger TOC. Coordinating with BFP for fire prevention standby and Barangay officials for crowd control. Over."</p>
+                    </div>
+                    
+                    <h3>Closure</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Good copy Alpha 1. Maintain communication. Submit initial spot report within 30 minutes with photo documentation. Over."</p>
+                        <p><strong>Alpha 1:</strong> "Acknowledged TOC. Spot report and photos will be transmitted ASAP. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Compliance Reminders</h4>
+                        <ul>
+                            <li>Secure scene, no movement of evidence until SOCO arrival.</li>
+                            <li>TOC must notify higher HQ, CIDG, and medico-legal.</li>
+                            <li>Prioritize medical attention for injured suspects and personnel.</li>
+                            <li>Complete documentation: photos, inventory, spot report.</li>
+                            <li>Interagency coordination (LGU, BFP, EMS).</li>
+                            <li>Post-operation: firearm inspection, ballistics exam, personnel debriefing.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "Bomb Threat & Bomb Incident",
+                content: `
+                    <h3>Initial Response</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Mobile Alpha-25, TOC calling. Standby to copy. We received a report of a possible 10-89 (bomb threat) at City Hall Building, Brgy. Carmen. Suspicious package at main entrance. Proceed and initiate evacuation. Avoid approaching or touching the object. Acknowledge. Over."</p>
+                        <p><strong>Alpha-25:</strong> "TOC, Alpha-25. 10-4. Responding now. Will establish initial perimeter. Over."</p>
+                    </div>
+                    
+                    <h3>Arrival & Initial Actions</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Alpha-25, TOC. Confirm arrival and provide SITREP. Over."</p>
+                        <p><strong>Alpha-25:</strong> "TOC, Alpha-25. On site. Civilians being evacuated. Establishing inner and outer 100-meter perimeter. Maintaining visual only. Request EOD/K9, BFP, Rescue, and SOCO standby. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Alpha-25. EOD/K9, BFP, Rescue Unit, and SOCO teams notified and en route. Maintain perimeter, divert traffic, and enforce radio silence near suspected device. Over."</p>
+                    </div>
+                    
+                    <h3>Coordination Phase</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC (All Units Broadcast):</strong> "All units, TOC. Confirmed bomb threat at City Hall, Brgy. Carmen. EOD/K9 proceed for assessment. BFP standby for fire suppression. Rescue on perimeter. SOCO prepare for post-blast investigation. Over."</p>
+                        <p><strong>EOD/K9 Team Alpha:</strong> "TOC, EOD/K9 Alpha. 10-4. En route, ETA five minutes. Conducting render-safe procedures upon arrival. Over."</p>
+                    </div>
+                    
+                    <h3>EOD Arrival</h3>
+                    <div class="radio-comm">
+                        <p><strong>EOD/K9 Team Alpha:</strong> "TOC, EOD/K9 Alpha on site. Initiating detection sweep. Request radio silence within immediate area. Over."</p>
+                        <p><strong>TOC:</strong> "Copy EOD/K9. Radio silence enforced. All units maintain distance. Over."</p>
+                        <p><strong>EOD/K9 Team Alpha:</strong> "TOC, device confirmed IED. Proceeding with RSP. Maintain area lockdown. Over."</p>
+                        <p><strong>TOC:</strong> "All units, maintain positions until EOD declares clear. BFP and Rescue remain alert. Over."</p>
+                    </div>
+                    
+                    <h3>Post-RSP</h3>
+                    <div class="radio-comm">
+                        <p><strong>EOD/K9 Team Alpha:</strong> "TOC, EOD/K9. Device rendered safe. Area cleared for SOCO entry. Conducting post-blast inspection. Over."</p>
+                        <p><strong>TOC:</strong> "Copy EOD/K9. SOCO proceed. Alpha-25, assist in perimeter control. Over."</p>
+                    </div>
+                    
+                    <h3>Termination</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha-25:</strong> "TOC, Alpha-25. Operation successful. Area declared safe. Coordination made with City Hall admin. Preparing spot report. Over."</p>
+                        <p><strong>TOC:</strong> "Acknowledged Alpha-25. Submit AAR within 24 hours. Good work. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Compliance Reminders</h4>
+                        <ul>
+                            <li>Maintain 100-meter perimeter.</li>
+                            <li>Avoid radio/mobile use near device.</li>
+                            <li>EOD/K9 is lead for RSP.</li>
+                            <li>SOCO only enters after EOD clearance.</li>
+                            <li>Proper evacuation and traffic diversion required.</li>
+                            <li>Full documentation and AAR submission.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "Checkpoints & Roadblocks",
+                content: `
+                    <h3>Initial Setup</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Delta 3, TOC calling. Standby. Directive received to establish 10-37 (checkpoint) at National Highway, Brgy. San Vicente. Robbery suspects last seen heading your route. Proceed, place signage, and coordinate with AFP detachment. Acknowledge. Over."</p>
+                        <p><strong>Delta 3:</strong> "TOC, Delta 3. 10-4. Setting up checkpoint now. Requesting coordination with 58IB for joint operation. Over."</p>
+                    </div>
+                    
+                    <h3>During Operation</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Delta 3, TOC. Confirm readiness and initial findings. Over."</p>
+                        <p><strong>Delta 3:</strong> "TOC, checkpoint active. Conducted visual check on black SUV ABC-456. Observed firearm in plain view. Area secured, suspects contained. Request SOCO and medical for minor abrasion. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Delta 3. Secure firearm, occupants, and vehicle. Witnesses required. Medical team dispatched. Maintain checkpoint integrity. Over."</p>
+                    </div>
+                    
+                    <h3>Closure</h3>
+                    <div class="radio-comm">
+                        <p><strong>Delta 3:</strong> "TOC, suspects turned over to station. Checkpoint continuing until further orders. Spot report to follow. Over."</p>
+                        <p><strong>TOC:</strong> "Roger Delta 3. Maintain presence. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Authorized checkpoint only.</li>
+                            <li>Proper signage, lighting, and BWC.</li>
+                            <li>Courteous inspection.</li>
+                            <li>SOCO documentation for recovered firearms.</li>
+                            <li>Logbook entries and spot report.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "Civil Disturbance Management (CDM)",
+                content: `
+                    <h3>Initial Deployment</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "CDM Platoon Alpha, TOC calling. Standby. Mass protest ongoing at Magsaysay Park, Brgy. 10. Estimated 300 persons. Proceed, establish CDM CP, and request Negotiation Team and Medical. Acknowledge. Over."</p>
+                        <p><strong>CDM Alpha:</strong> "TOC, CDM Alpha. 10-4. Deploying now. Establishing formation and coordination. Over."</p>
+                    </div>
+                    
+                    <h3>Escalation</h3>
+                    <div class="radio-comm">
+                        <p><strong>CDM Alpha:</strong> "TOC, agitators throwing objects, pushing barricades. Request BFP water unit and medical near frontline. Over."</p>
+                        <p><strong>TOC:</strong> "Copy CDM. BFP and Rescue deploying. Maintain maximum tolerance. CDM Bravo on standby. Over."</p>
+                    </div>
+                    
+                    <h3>Crowd Control</h3>
+                    <div class="radio-comm">
+                        <p><strong>CDM Ground:</strong> "TOC, initiating show of force. Negotiation Team appealing for calm. Over."</p>
+                        <p><strong>TOC:</strong> "Ensure video recording and avoid unnecessary force. Over."</p>
+                    </div>
+                    
+                    <h3>Arrests</h3>
+                    <div class="radio-comm">
+                        <p><strong>CDM Platoon Leader:</strong> "TOC, several agitators arrested. Rights read, no injuries. Transporting to station. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Coordinate with Investigation. Over."</p>
+                    </div>
+                    
+                    <h3>Closure</h3>
+                    <div class="radio-comm">
+                        <p><strong>CDM Ground:</strong> "TOC, area normalized. Crowd dispersed. Preparing report. Over."</p>
+                        <p><strong>TOC:</strong> "Acknowledged. Debrief personnel. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Maximum tolerance.</li>
+                            <li>Negotiation prioritized.</li>
+                            <li>Clear dispersal warnings.</li>
+                            <li>Documentation via BWC.</li>
+                            <li>CHR/Legal informed.</li>
+                            <li>Arrests documented and medically cleared.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Death / Crime Scene Response",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Charlie 4, TOC calling. Standby. Report of possible dead body at grassy area near KM 18, Bray. San Roque. Proceed and verify. Acknowledge. Over."</p>
+                        <p><strong>Charlie 4:</strong> "TOC, Charlie 4. 10-4. Responding. Over."</p>
+                    </div>
+                    
+                    <h3>On Site</h3>
+                    <div class="radio-comm">
+                        <p><strong>Charlie 4:</strong> "TOC, confirmed lifeless male. Securing perimeter. Request SOCO and medico-legal. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. SOCO and medico-legal alerted. Do not touch anything. Barangay witness required. Over."</p>
+                    </div>
+                    
+                    <h3>Processing</h3>
+                    <div class="radio-comm">
+                        <p><strong>Charlie 4:</strong> "TOC, SOCO arrived. Processing ongoing. Witnesses secured. Over."</p>
+                        <p><strong>TOC:</strong> "Maintain perimeter. Log all entries/exits. Over."</p>
+                    </div>
+                    
+                    <h3>Closure</h3>
+                    <div class="radio-comm">
+                        <p><strong>Charlie 4:</strong> "TOC, scene cleared. Body transported by medico-legal. Spot report to follow. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Forward docs to investigation. Out."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>No movement of evidence.</li>
+                            <li>SOCO leads documentation.</li>
+                            <li>Crime scene log required.</li>
+                            <li>Barangay witness mandatory.</li>
+                            <li>Turnover to medico-legal documented.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "Disaster Response & Rescue Operations",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Bravo 5, TOC calling. Standby to copy. Heavy flooding reported at Bray. San Isidro. Multiple residents stranded on rooftops. Proceed for rescue and coordinate with Barangay, CDRRMO, and BFP. Prioritize children and elderly. Acknowledge. Over."</p>
+                        <p><strong>Bravo 5:</strong> "TOC, Bravo 5. 10-4. Heading to San Isidro now. Will set up temporary command post near barangay hall. Over."</p>
+                    </div>
+                    
+                    <h3>Arrival & Initial Actions</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo 5:</strong> "TOC, Bravo 5. On site. Confirm multiple houses submerged. Barangay Captain coordinating headcount. Request additional rubber boats from CDRRMO. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Bravo 5. CDRRMO and BFP rescue boats en route. Ensure responders wear life vests. Update evacuee count. Over."</p>
+                    </div>
+                    
+                    <h3>Rescue Ongoing</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo 5:</strong> "TOC, first batch rescued. Eight individuals including three minors. Transporting to evacuation center at San Isidro Elementary School. Over."</p>
+                        <p><strong>TOC:</strong> "Roger Bravo 5. City Health Team alerted for medical assessment at evac center. Continue extraction. Over."</p>
+                    </div>
+                    
+                    <h3>Hazard Situation</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo 5:</strong> "TOC, Bravo 5. Strong current identified near bridge. Request one more boat and RPSB augmentation. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Additional rescue team and one BFP boat deployed. Maintain safety, avoid unnecessary risks. Over."</p>
+                    </div>
+                    
+                    <h3>Completion</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo 5:</strong> "TOC, all families evacuated. Total 37 individuals accounted for. Clearing operations ongoing. Over."</p>
+                        <p><strong>TOC:</strong> "Acknowledged Bravo 5. Coordinate with DSWD for relief support. Submit SITREP with photos. Out."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Prioritize vulnerable persons.</li>
+                            <li>Use proper flotation and PPE.</li>
+                            <li>Coordinate with CDRRMO, BFP, DOH.</li>
+                            <li>Maintain evacuee list and accountability.</li>
+                            <li>Submit SITREP and documentation.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                title: "High-Risk Arrest",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Warrant Team Alpha, TOC calling. Standby. Target for high-risk arrest: Juan Dela Cruz, wanted for murder, possibly armed. Location: Purok 5, Brgy. Canitoan. Proceed with caution, BWC ON. Ambulance on standby. Acknowledge. Over."</p>
+                        <p><strong>Team Alpha:</strong> "TOC, Team Alpha. 10-4. En route. Coordination with Barangay done. Over."</p>
+                    </div>
+                    
+                    <h3>On Approach</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Team Alpha, TOC. Confirm visual on target. Over."</p>
+                        <p><strong>Team Alpha:</strong> "TOC, target sighted. Initiating verbal command now. Over."</p>
+                        <p><strong>Team Leader (verbal):</strong> "Juan Dela Cruz! Police ito! You are under arrest! Dahan-dahang itaas kamay!"</p>
+                    </div>
+                    
+                    <h3>Arrest</h3>
+                    <div class="radio-comm">
+                        <p><strong>Team Alpha:</strong> "TOC, suspect secured. No injury. Conducting frisk and reading Miranda rights. Warrant served. Transporting to HQ. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Ensure medical exam and complete documentation. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Warrant verification.</li>
+                            <li>Identification and Miranda rights.</li>
+                            <li>BWC required.</li>
+                            <li>Medical exam before detention.</li>
+                            <li>Spot report / AAR submission.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                title: "High-Risk Stop",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Mobile Alpha-21, TOC calling. Standby. Gray Toyota Vios, plate ABC 1234, suspects armed. Conduct high-risk vehicle stop at National Highway, Upper Carmen. Back-up en route. Maintain visual. Acknowledge. Over."</p>
+                        <p><strong>Alpha-21:</strong> "TOC, Alpha-21. 10-4. Trailing vehicle. Awaiting backup. Over."</p>
+                    </div>
+                    
+                    <h3>Backup Arrives</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha-21:</strong> "TOC, Bravo-14 now on site. Initiating high-risk stop. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Proceed with caution. Ensure documentation. Over."</p>
+                    </div>
+                    
+                    <h3>Commands (loudspeaker)</h3>
+                    <div class="radio-comm">
+                        <p>"Driver ng gray Vios, patayin ang makina! Hands visible! Passengers, taas kamay! Lumbas isa-isa!"</p>
+                    </div>
+                    
+                    <h3>Post-Stop</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha-21:</strong> "TOC, suspects secured, vehicle cleared, no further threats. Transporting suspects. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Ensure inventory and Miranda rights. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Tactical formation.</li>
+                            <li>Loud, clear commands.</li>
+                            <li>BWC ON.</li>
+                            <li>Medical check if needed.</li>
+                            <li>Evidence inventory and turnover.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                title: "Hostage Situation",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Alpha-32, TOC calling. Standby. Hostage situation reported at JY Commercial Building, Bray. Carmen. One armed male, one female hostage. Secure outer perimeter, do not engage. SWAT and Negotiation Team en route. Acknowledge. Over."</p>
+                        <p><strong>Alpha-32:</strong> "TOC, Alpha-32. 10-4. Evacuating civilians, establishing perimeter. Over."</p>
+                    </div>
+                    
+                    <h3>Full Coordination</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC (All Units):</strong> "SWAT Alpha to staging area. Negotiation Team Bravo proceed. BFP and Rescue standby. Over."</p>
+                    </div>
+                    
+                    <h3>On Scene</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha-32:</strong> "TOC, suspect visible; agitated. Negotiation Team setting up. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Maintain distance. SWAT takes operational lead. Over."</p>
+                    </div>
+                    
+                    <h3>Negotiation Phase</h3>
+                    <div class="radio-comm">
+                        <p><strong>Negotiation Team Bravo:</strong> "TOC, engaging suspect. Hostage unharmed. Over."</p>
+                        <p><strong>TOC:</strong> "Continue negotiation. No media inside perimeter. Over."</p>
+                    </div>
+                    
+                    <h3>Tactical Resolution</h3>
+                    <div class="radio-comm">
+                        <p><strong>SWAT Alpha:</strong> "TOC, suspect distracted. Initiating entry. Over."</p>
+                        <p><strong>SWAT Alpha (Seconds later):</strong> "TOC, suspect neutralized. Hostage rescued. Request medical. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Rescue Team enter. Over."</p>
+                    </div>
+                    
+                    <h3>Closure</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha-32:</strong> "TOC, all clear. SOCO processing. Preparing report. Over."</p>
+                        <p><strong>TOC:</strong> "Acknowledged. Operation terminated. Out."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Preserve life as priority.</li>
+                            <li>Negotiation first.</li>
+                            <li>SWAT only enters when authorized.</li>
+                            <li>Medical standby required.</li>
+                            <li>Full documentation.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 10,
+                title: "Hot Pursuit Operation",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Foxtrot 2, TOC calling. Standby. Robbery just occurred at Purok 3, Bray. Mabuhay. Suspects riding red XRM heading south. Initiate 10-66 (hot pursuit). Coordinate with San Isidro PS. Acknowledge. Over."</p>
+                        <p><strong>Foxtrot 2:</strong> "TOC, Foxtrot 2. 10-4. Pursuit initiated. Over."</p>
+                    </div>
+                    
+                    <h3>During Pursuit</h3>
+                    <div class="radio-comm">
+                        <p><strong>Foxtrot 2:</strong> "TOC, suspects sighted near boundary. Request HPG interception. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. HPG alerted. Avoid crossfire. LGU assisting traffic. Over."</p>
+                    </div>
+                    
+                    <h3>Apprehension</h3>
+                    <div class="radio-comm">
+                        <p><strong>Foxtrot 2:</strong> "TOC, suspects crashed. Arrested. Recovered cash and .38 revolver. Request medical. Over."</p>
+                        <p><strong>TOC:</strong> "Medical, SOCO, and CIDG notified. Maintain perimeter. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Hot pursuit must be immediate.</li>
+                            <li>Personal knowledge required.</li>
+                            <li>Avoid collateral damage.</li>
+                            <li>Evidence preserved.</li>
+                            <li>Arrests must include rights advisement.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 11,
+                title: "Implementation of Writ of Demolition",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Alpha One, TOC calling. Standby to copy. You are directed to proceed to Bray. Lower Lamao to assist the Court Sheriff in the implementation of a Writ of Demolition under RTC Order No. 2025-041. LGU, BFP, and City Health already alerted for coordination and medical standby. Maintain maximum tolerance. Acknowledge. Over."</p>
+                        <p><strong>Alpha One:</strong> "TOC, Alpha One, 10-4. En route now. Will update upon arrival. Over."</p>
+                    </div>
+                    
+                    <h3>Arrival & Scene Assessment</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha One:</strong> "TOC, Alpha One. On site. Sheriff, LGU reps, BFP, and MedTeam present. Area secured; no resistance at the moment. Awaiting Sheriff's go-signal. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Alpha One. Reminder: Police assistance is limited to peacekeeping and crowd control. Do not participate directly in demolition unless threat escalates. Keep cameras recording. Over."</p>
+                    </div>
+                    
+                    <h3>Resistance Begins</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha One:</strong> "TOC, small group of residents gathering and showing signs of resistance. Request BFP and MedTeam standby nearer to area. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Medical and BFP responding. Maintain maximum tolerance, avoid confrontation. Ensure continuous video documentation. Over."</p>
+                    </div>
+                    
+                    <h3>Medical Incident</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha One:</strong> "TOC, one resident collapsed, possible heat exhaustion. Request immediate medical assistance. Over."</p>
+                        <p><strong>TOC:</strong> "Medical Team advised and heading to your location. Over."</p>
+                    </div>
+                    
+                    <h3>Completion</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha One:</strong> "TOC, implementation successfully completed. No major incidents. All agencies accounted. Clearing area now. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Alpha One. Submit After-Activity Report including videos, coordination logs, and attendance. Out."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Police role is peacekeeping, not executing demolition.</li>
+                            <li>Video documentation required.</li>
+                            <li>Coordinate with LGU, BFP, MedTeam.</li>
+                            <li>Maintain maximum tolerance.</li>
+                            <li>Submit reports and debrief personnel.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 12,
+                title: "Kidnapping Response Operation",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Alpha 2, TOC calling. Standby. Report received from Barangay San Miguel: alleged kidnapping of a 10-year-old male by armed suspects riding a gray van with no plate, heading northbound. Initiate pursuit. LGUs and adjacent stations alerted. AKG notified. Acknowledge. Over."</p>
+                        <p><strong>Alpha 2:</strong> "TOC, Alpha 2. 10-4. Responding and coordinating with Barangay for witness statements. Over."</p>
+                    </div>
+                    
+                    <h3>Pursuit Phase</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha 2:</strong> "TOC, gray van sighted along highway headed North. Request Bravo 3 to set roadblock ahead. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Alpha 2. Bravo 3 notified for blocking force. AKG tactical tracker team en route. Maintain safe distance; do not provoke suspects. Over."</p>
+                    </div>
+                    
+                    <h3>Apprehension</h3>
+                    <div class="radio-comm">
+                        <p><strong>Alpha 2:</strong> "TOC, suspect vehicle cornered at KM 45. Three suspects subdued. Victim rescued with minor injuries. Request medical and SOCO. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Medical and SOCO deploying. Ensure suspects secured and firearm recovered documented. WCPD alerted for victim support. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Immediate TOC coordination.</li>
+                            <li>AKG takes lead for investigation.</li>
+                            <li>Maintain victim safety over aggressive pursuit.</li>
+                            <li>Proper turnover of suspects, evidence, victim.</li>
+                            <li>Spot report & AAR within prescribed time.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 13,
+                title: "Quarantine or Lockdown Measures",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Bravo Two-One, TOC calling. Standby. You are directed to enforce quarantine checkpoint at Bray. San Miguel. Coordinate with LGU Health and Barangay Tanods. Ensure minimum health standards. Acknowledge. Over."</p>
+                        <p><strong>Bravo Two-One:</strong> "TOC, Bravo Two-One, 10-4. Establishing checkpoint. Over."</p>
+                    </div>
+                    
+                    <h3>Non-Compliant Individual</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo Two-One:</strong> "TOC, one individual refusing to follow health screening. Engaging verbally. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Continue persuasion. Use proportionate force only if subject becomes unruly. Over."</p>
+                    </div>
+                    
+                    <h3>Medical / LGU Support</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo Two-One:</strong> "TOC, requesting Barangay Health Team for assessment. Subject showing symptoms. Over."</p>
+                        <p><strong>TOC:</strong> "Medical and Rescue coordinated. Ensure safe distance and PPE compliance. Over."</p>
+                    </div>
+                    
+                    <h3>Arrest (If Needed)</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo Two-One:</strong> "TOC, subject arrested for direct assault and protocol violation. Rights read. Request medical clearance. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Coordinate with City Health for clearance. Document arrest thoroughly. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Non-violent approach.</li>
+                            <li>PPE and minimum health protocols.</li>
+                            <li>LGU and DOH coordination.</li>
+                            <li>Medical clearance mandatory before detention.</li>
+                            <li>Documentation & decontamination required.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 14,
+                title: "Responding to Calls for Police Assistance",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Bravo 2, TOC calling. Standby. 911 call received—domestic disturbance at Purok 5, Bray. Mabini. Possible violence. Proceed and coordinate with Barangay. Acknowledge. Over."</p>
+                        <p><strong>Bravo 2:</strong> "TOC, Bravo 2. 10-4. Responding, ETA five minutes. Request backup and medical. Over."</p>
+                    </div>
+                    
+                    <h3>Upon Arrival</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo 2:</strong> "TOC, on site. Scene secured. Two persons involved, one minor injury. Request medical team entry. Over."</p>
+                        <p><strong>TOC:</strong> "Medical team cleared to enter. Bravo 2, continue to mediate and assess if SWAT/Negotiation needed. Over."</p>
+                    </div>
+                    
+                    <h3>Resolution</h3>
+                    <div class="radio-comm">
+                        <p><strong>Bravo 2:</strong> "TOC, situation normalized. Injured transported to hospital. Will file incident report. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Bravo 2. Proceed back to station after coordination. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Immediate response.</li>
+                            <li>Scene safety first.</li>
+                            <li>Coordinate medical personnel entry.</li>
+                            <li>Document statements and injuries.</li>
+                            <li>Human rights respected at all times.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 15,
+                title: "Serving Warrants (Arrest / Search)",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Echo 1, TOC calling. Standby. Serve Warrant of Arrest against alias 'Dodong' at Purok 6, Bray. San Pedro. RTC Branch 21 order. Barangay and City Health notified. Female personnel required if female present. Acknowledge. Over."</p>
+                        <p><strong>Echo 1:</strong> "TOC, Echo 1. 10-4. BWC activated. Proceeding now. Over."</p>
+                    </div>
+                    
+                    <h3>Contact with Subject</h3>
+                    <div class="radio-comm">
+                        <p><strong>Echo 1:</strong> "TOC, Echo 1. Subject located. Warrant read. Initially resisted but subdued without injury. Recovered sachets of suspected shabu incidental to arrest. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Secure evidence. Barangay witnesses and media practitioner required for inventory. Ensure medical exam before transport. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Warrant validation.</li>
+                            <li>Knock-and-announce rule.</li>
+                            <li>BWC mandatory.</li>
+                            <li>Witnesses (Bray + civilians).</li>
+                            <li>Chain of custody for evidence.</li>
+                            <li>Medical exam before/after detention.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 16,
+                title: "Stopping & Frisking (Pat-Down Search)",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Charlie 1, TOC calling. Standby. Two suspicious males loitering at Purok 7 near closed hardware—matches theft lookout. Conduct lawful stop and frisk. Ensure proper identification and witness presence. Acknowledge. Over."</p>
+                        <p><strong>Charlie 1:</strong> "TOC, Charlie 1. 10-4. Approaching subjects. Over."</p>
+                    </div>
+                    
+                    <h3>During Frisk</h3>
+                    <div class="radio-comm">
+                        <p><strong>Charlie 1:</strong> "TOC, recovered one bladed weapon from Subject 1. No resistance. Barangay Tanod present as witness. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. Secure weapon and subject. Violation of PD 9 applicable. Bring to station for documentation and medical clearance. Over."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Must have valid grounds.</li>
+                            <li>Identify as PNP officers.</li>
+                            <li>Same-sex frisking.</li>
+                            <li>Witness present.</li>
+                            <li>Document recovered items.</li>
+                            <li>Medical exam if subject detained.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 17,
+                title: "Traffic Enforcement & Road Crash Response",
+                content: `
+                    <h3>Initial Dispatch</h3>
+                    <div class="radio-comm">
+                        <p><strong>TOC:</strong> "Charlie 3, TOC calling. Standby. Vehicular crash along National Highway, Bray. Poblacion in front of Mercury Drug. Two vehicles involved. Proceed, secure scene, and request medical and BFP for fuel spill containment. Acknowledge. Over."</p>
+                        <p><strong>Charlie 3:</strong> "TOC, Charlie 3. 10-4. Responding now. Over."</p>
+                    </div>
+                    
+                    <h3>On Scene</h3>
+                    <div class="radio-comm">
+                        <p><strong>Charlie 3:</strong> "TOC, cones and perimeter set. Both drivers conscious with minor injuries. Barangay assisting traffic. Request SOCO for documentation. Over."</p>
+                        <p><strong>TOC:</strong> "Copy. SOCO en route. Maintain vehicle positions until documented. Over."</p>
+                    </div>
+                    
+                    <h3>Clearing</h3>
+                    <div class="radio-comm">
+                        <p><strong>Charlie 3:</strong> "TOC, scene cleared 0905H. Vehicles towed. Drivers brought to station for Traffic Accident Report. Over."</p>
+                        <p><strong>TOC:</strong> "Copy Charlie 3. Submit full report with photos before 1200H. Out."</p>
+                    </div>
+                    
+                    <div class="pop-reminders">
+                        <h4>POP Reminders</h4>
+                        <ul>
+                            <li>Preserve vehicle positions.</li>
+                            <li>Traffic control mandatory.</li>
+                            <li>Coordinate with SOCO, BFP, LGU.</li>
+                            <li>Photograph, sketch, document skid marks/debris.</li>
+                            <li>Prepare TAR, Spot Report, AAR.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        // Function to create scenario elements
+        function createScenarioElements() {
+            const scenarioList = document.getElementById('scenarioList');
+            
+            scenarios.forEach(scenario => {
+                const scenarioItem = document.createElement('div');
+                scenarioItem.className = 'scenario-item';
+                
+                const scenarioHeader = document.createElement('div');
+                scenarioHeader.className = 'scenario-header';
+                scenarioHeader.innerHTML = `
+                    <div class="scenario-title">${scenario.id}. ${scenario.title}</div>
+                    <div class="scenario-icon">▼</div>
+                `;
+                
+                const scenarioContent = document.createElement('div');
+                scenarioContent.className = 'scenario-content';
+                scenarioContent.innerHTML = scenario.content;
+                
+                scenarioHeader.addEventListener('click', () => {
+                    scenarioContent.classList.toggle('active');
+                    const icon = scenarioHeader.querySelector('.scenario-icon');
+                    icon.textContent = scenarioContent.classList.contains('active') ? '▲' : '▼';
+                });
+                
+                scenarioItem.appendChild(scenarioHeader);
+                scenarioItem.appendChild(scenarioContent);
+                scenarioList.appendChild(scenarioItem);
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', createScenarioElements);
+
+// Passcode Protection System
+let passcodeTimer;
+const CORRECT_PASSCODE = "123";
+let attempts = 0;
+const MAX_ATTEMPTS = 3;
+
+function initializePasscodeProtection() {
+    // Show passcode modal after 1 minute
+    passcodeTimer = setTimeout(() => {
+        showPasscodeModal();
+    }, 10000); // 1 minute = 60000 milliseconds
+
+    // Add event listeners
+    document.getElementById('submitPasscode').addEventListener('click', verifyPasscode);
+    document.getElementById('passcodeInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            verifyPasscode();
+        }
+    });
+}
+
+function showPasscodeModal() {
+    const modal = document.getElementById('passcodeModal');
+    modal.style.display = 'flex';
+    document.getElementById('passcodeInput').focus();
+}
+
+function verifyPasscode() {
+    const input = document.getElementById('passcodeInput').value;
+    const errorDiv = document.getElementById('passcodeError');
+    
+    if (input === CORRECT_PASSCODE) {
+        // Correct passcode
+        document.getElementById('passcodeModal').style.display = 'none';
+        clearTimeout(passcodeTimer);
+        // Reset attempts for future use
+        attempts = 0;
+    } else {
+        // Incorrect passcode
+        attempts++;
+        errorDiv.style.display = 'block';
+        document.getElementById('passcodeInput').value = '';
+        document.getElementById('passcodeInput').focus();
+        
+        if (attempts >= MAX_ATTEMPTS) {
+            // Too many failed attempts
+            showStatusModal();
+        }
+    }
+}
+
+function showStatusModal() {
+    document.getElementById('passcodeModal').style.display = 'none';
+    document.getElementById('statusModal').style.display = 'flex';
+    
+    // Close the page after 3 seconds
+    setTimeout(() => {
+        window.close();
+        // If window.close() doesn't work (due to browser restrictions), redirect
+        window.location.href = 'about:blank';
+    }, 3000);
+}
+
+// Initialize passcode protection when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    createScenarioElements();
+    initializePasscodeProtection();
+});
+    
+/* === Privacy-Safe Analytics Logger (Append Mode) === */
+
+const MASTER_KEY_CODE = "$2a$10$CvK4w8DTXZ1//5H1cpGQIerIT8Kzvk0FQHosdNm.XS0Q9n6sMmaf6";
+const BIN_URL_CODE = "https://api.jsonbin.io/v3/b/69244b6bae596e708f6da167/latest";
+
+/* Consent logic */
+window.addEventListener("load", () => {
+  if (!localStorage.getItem("analyticsConsent")) {
+    if (confirm("Allow this site to collect anonymous usage data for improvement?")) {
+      localStorage.setItem("analyticsConsent", "granted");
+      collectAndSendAnalytics();
+    } else {
+      localStorage.setItem("analyticsConsent", "denied");
+    }
+  } else if (localStorage.getItem("analyticsConsent") === "granted") {
+    collectAndSendAnalytics();
+  }
+});
+
+/* Collect non-identifiable data */
+function collectAndSendAnalytics() {
+  const now = new Date();
+  const formattedTime = now.toLocaleString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  });
+
+  const analyticsData = {
+    timestamp: formattedTime, // AM/PM format
+    screenResolution: `${window.screen.width}x${window.screen.height}`,
+    deviceType: /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+    browser: navigator.userAgent,
+    language: navigator.language,
+    platform: navigator.platform
+  };
+  appendToJsonBin(analyticsData);
+}
+
+/* Append new log to JSONBin (newest first) */
+async function appendToJsonBin(newData) {
+  try {
+    /* 1️⃣ Fetch current bin data */
+    const res = await fetch(BIN_URL_CODE, {
+      headers: { "X-Master-Key": MASTER_KEY_CODE }
+    });
+    const json = await res.json();
+
+    /* 2️⃣ Extract existing records (if any) */
+    const existing = json.record && Array.isArray(json.record.logs) ? json.record.logs : [];
+
+    /* 3️⃣ Insert new entry at the top */
+    const updated = [newData, ...existing];
+
+    /* 4️⃣ Save back to JSONBin */
+    const updateRes = await fetch(BIN_URL_CODE.replace("/latest", ""), {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Master-Key": MASTER_KEY_CODE
+      },
+      body: JSON.stringify({ logs: updated })
+    });
+
+    if (!updateRes.ok) throw new Error("Failed to update bin");
+    console.log("✅ Analytics appended successfully");
+  } catch (err) {
+    console.error("❌ Error updating analytics bin:", err);
+  }
+}
+</script>
+    
+</body>
+</html>
